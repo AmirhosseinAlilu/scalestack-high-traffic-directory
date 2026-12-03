@@ -1,0 +1,597 @@
+import { CategoryNode, PostItem, TagName } from '../types/platform';
+
+export const AVAILABLE_TAGS: { id: TagName; label: string; count: number }[] = [
+  { id: 'Laravel', label: '#Laravel', count: 9 },
+  { id: 'Redis', label: '#Redis', count: 8 },
+  { id: 'Performance', label: '#Performance', count: 10 },
+  { id: 'React', label: '#React', count: 7 },
+  { id: 'API', label: '#API', count: 8 },
+  { id: 'Hiring', label: '#Hiring', count: 5 },
+];
+
+export const CATEGORY_TREE: CategoryNode[] = [
+  {
+    slug: 'web-laravel',
+    name: 'Laravel & Backend',
+    apiParam: 'laravel',
+    description: 'Distributed backend architecture, Laravel Octane, queues, and SQL query optimization',
+    subcategories: ['Laravel Octane & Swoole', 'Modular Monoliths & Microservices', 'Eloquent Query Tuning'],
+  },
+  {
+    slug: 'frontend-ui',
+    name: 'Frontend & React',
+    apiParam: 'frontend',
+    description: 'React 19 engineering, TypeScript systems, Core Web Vitals, and zero-CLS layouts',
+    subcategories: ['React 19 & Server Components', 'Design Systems & Accessibility', 'URL-First State Management'],
+  },
+  {
+    slug: 'ai-ml',
+    name: 'AI & Data Systems',
+    apiParam: 'ai',
+    description: 'LLM tooling, hybrid vector search with Redis Stack, and developer productivity agents',
+    subcategories: ['RAG & Vector Indexing', 'SQL & Index Advisors', 'Prompt & Latency Tuning'],
+  },
+  {
+    slug: 'security-devops',
+    name: 'Security & DevOps',
+    apiParam: 'devops',
+    description: 'Redis Sentinel clustering, OWASP hardening, CI/CD pipelines, and load observability',
+    subcategories: ['Redis Sentinel & Cluster', 'Zero-Downtime CI/CD', 'API Rate Limiting & WAF'],
+  },
+  {
+    slug: 'business-freelance',
+    name: 'Engineering Roles & Contracts',
+    apiParam: 'business',
+    description: 'Verified senior full-time roles, architecture consulting, and high-impact contract sprints',
+    subcategories: ['Remote Staff Roles', 'FinTech & SaaS Contracts', 'Performance Audit Sprints'],
+  },
+];
+
+export const INITIAL_POSTS: PostItem[] = [
+  {
+    id: 101,
+    title: 'Multi-Layer Redis Caching & Atomic Tag Invalidation in Laravel for Million-Row Directories',
+    slug: 'multi-layer-redis-cache-laravel-11',
+    excerpt:
+      'How combining deterministic cache keys, Stale-While-Revalidate semantics, and reactive Model Observer invalidation cut API latency from 380ms down to 9ms.',
+    content: [
+      'In content-heavy platforms and technical directories serving millions of filter combinations daily, relational databases rapidly become the primary bottleneck. Even with composite B-Tree indexes on PostgreSQL or MySQL, repeated COUNT(*) and deep pagination queries exhaust connection pools under burst traffic.',
+      'Our engineering solution pairs the Cache-Aside pattern with a centralized deterministic registry in Redis. Instead of uncoordinated cache keys, every filtered feed response is keyed by a canonical hash of sorted parameters (category, tags, sort order, and cursor) tracked inside a fast lookup pool.',
+      'Whenever an author creates, edits, or removes a post, Laravel Model Observers immediately flush only affected feed and sidebar keys while keeping unrelated data warm in RAM—guaranteeing sub-10ms reads with near-zero stale data windows.',
+    ],
+    codeSnippet: {
+      language: 'php',
+      title: 'app/Services/PostDirectoryService.php',
+      code: `public function getFilteredFeed(array $filters, ?string $cursor): CursorPaginator
+{
+    $cacheKey = 'posts:feed:v1:' . md5(json_encode([$filters, $cursor]));
+
+    return Cache::tags(['posts', 'category:' . ($filters['category'] ?? 'all')])
+        ->remember($cacheKey, now()->addMinutes(15), function () use ($filters, $cursor) {
+            return Post::query()
+                ->with(['author:id,name,role', 'category:id,name,slug', 'tags:id,name'])
+                ->filter($filters)
+                ->cursorPaginate(12, ['*'], 'cursor', $cursor);
+        });
+}`,
+    },
+    contentType: 'article',
+    category: 'web-laravel',
+    categoryLabel: 'Laravel & Backend',
+    tags: ['Laravel', 'Redis', 'Performance', 'API'],
+    author: {
+      id: 1,
+      name: 'Amirhossein Alilu',
+      role: 'Principal Systems Architect',
+      company: 'ScaleStack Cloud',
+      avatarInitials: 'AA',
+      verified: true,
+    },
+    publishedAtHoursAgo: 4,
+    publishedDate: 'Nov 02, 2026',
+    readingTimeMinutes: 8,
+    views: 18450,
+    commentsCount: 64,
+    upvotes: 342,
+    featured: true,
+  },
+  {
+    id: 102,
+    title: 'Senior Full-Stack Engineer (Laravel + React / TypeScript) — Distributed FinTech Platform',
+    slug: 'senior-fullstack-laravel-react-hiring',
+    excerpt:
+      'Seeking a senior performance-minded engineer experienced in SQL query tuning, Redis cluster topologies, and React 19 UI architecture (Full-Time / Remote worldwide).',
+    content: [
+      'Avenar Financial Infrastructure is expanding our core engineering team to architect our next-generation merchant directory and high-throughput analytics portal.',
+      'Key responsibilities include evolving multi-faceted query pipelines, eliminating N+1 ORM queries across reporting endpoints, implementing cursor-based seek pagination on 50M+ row ledgers, and shipping zero-CLS React interfaces.',
+      'Our interview loop consists of a practical architecture walkthrough and a live query debugging session. Benefits include USD compensation, global remote flexibility, and an annual hardware & learning stipend.',
+    ],
+    codeSnippet: {
+      language: 'json',
+      title: 'Role Technical Spec',
+      code: `{
+  "role": "Senior Full-Stack Performance Engineer",
+  "stack": ["Laravel 12", "React 19", "TypeScript", "Redis Cluster", "PostgreSQL"],
+  "contract": "Full-Time / Global Remote",
+  "compensation": "$145,000 - $175,000 USD / yr"
+}`,
+    },
+    contentType: 'classified',
+    category: 'business-freelance',
+    categoryLabel: 'Engineering Roles & Contracts',
+    tags: ['Laravel', 'React', 'Redis', 'Hiring'],
+    author: {
+      id: 2,
+      name: 'Sarah Mitchell',
+      role: 'VP of Engineering',
+      company: 'Avenar FinTech Group',
+      avatarInitials: 'SM',
+      verified: true,
+    },
+    publishedAtHoursAgo: 7,
+    publishedDate: 'Nov 02, 2026',
+    readingTimeMinutes: 4,
+    views: 12450,
+    commentsCount: 29,
+    upvotes: 198,
+    projectBudget: '$145k – $175k / yr',
+    collaborationType: 'Full-Time (Global Remote)',
+  },
+  {
+    id: 103,
+    title: 'Dissecting Eloquent N+1 Queries: Real Benchmark of WHERE IN Eager Loading vs Lazy Loops',
+    slug: 'eloquent-n-plus-one-query-deep-dive',
+    excerpt:
+      'Inspecting production query logs when eager loading is missing: how rendering 20 feed cards silently fires 41 sequential SQL round-trips—and how Model::preventLazyLoading stops it.',
+    content: [
+      'N+1 queries are the sneakiest performance killers in ORM-driven applications because local seed datasets mask latency. When application nodes and database clusters sit across network boundaries, 25 sequential queries easily add 300ms+ of pure network round-trip overhead per HTTP call.',
+      'Using eager loading via `with(["author", "tags"])` instructs Laravel to run 1 primary query, collect distinct foreign keys in memory, and hydrate all relationships via batched `WHERE id IN (...)` queries in sub-millisecond time.',
+      'Enabling `Model::preventLazyLoading(! app()->isProduction())` in `AppServiceProvider::boot()` catches accidental lazy-loaded relationships immediately during development and CI test runs.',
+    ],
+    codeSnippet: {
+      language: 'sql',
+      title: 'SQL Execution Comparison: Lazy N+1 vs Batched Eager Loading',
+      code: `-- Unoptimized N+1 Pattern (21+ sequential queries):
+SELECT * FROM posts ORDER BY views DESC LIMIT 20;
+SELECT * FROM tags INNER JOIN post_tag ON tags.id = post_tag.tag_id WHERE post_tag.post_id = 101;
+SELECT * FROM tags INNER JOIN post_tag ON tags.id = post_tag.tag_id WHERE post_tag.post_id = 102;
+-- (... repeated 20 times during JSON serialization ...)
+
+-- Optimized Eager Loading (Constant 2 queries):
+SELECT * FROM posts ORDER BY views DESC LIMIT 20;
+SELECT * FROM tags INNER JOIN post_tag ON tags.id = post_tag.tag_id WHERE post_tag.post_id IN (101, 102, 103, ...);`,
+    },
+    contentType: 'article',
+    category: 'web-laravel',
+    categoryLabel: 'Laravel & Backend',
+    tags: ['Laravel', 'Performance', 'API'],
+    author: {
+      id: 3,
+      name: 'Marcus Vance',
+      role: 'Staff Backend Engineer',
+      company: 'CloudLedger Labs',
+      avatarInitials: 'MV',
+      verified: true,
+    },
+    publishedAtHoursAgo: 14,
+    publishedDate: 'Nov 01, 2026',
+    readingTimeMinutes: 9,
+    views: 15890,
+    commentsCount: 51,
+    upvotes: 287,
+  },
+  {
+    id: 104,
+    title: 'PulseCache Telemetry SDK — Real-Time Redis & SQL Query Inspector for React and Laravel',
+    slug: 'parscache-telemetry-sdk-product',
+    excerpt:
+      'Lightweight open-source middleware and React HUD hook that surfaces Server-Timing headers, cache HIT/MISS status, query counts, and N+1 diagnostics in staging and dev.',
+    content: [
+      'PulseCache bridges backend database telemetry with the frontend UI. Each API response carries normalized metadata on Redis cache state, exact SQL query execution counts, and serialized timing histograms with under 0.2ms runtime overhead.',
+      'Engineering teams can toggle cache bypass or simulate N+1 explosions directly from the floating HUD to verify index coverage and eager loading contracts before code reaches production.',
+    ],
+    codeSnippet: {
+      language: 'typescript',
+      title: 'Reading Server-Timing Telemetry in React',
+      code: `const timingHeader = response.headers.get('Server-Timing');
+// Example: cache;desc="HIT";dur=8.4, db;desc="0_queries";dur=0.0`,
+    },
+    contentType: 'product',
+    category: 'frontend-ui',
+    categoryLabel: 'Frontend & React',
+    tags: ['React', 'Redis', 'Performance', 'API'],
+    author: {
+      id: 4,
+      name: 'Lucas Weber',
+      role: 'Open-Source Maintainer',
+      company: 'CodeBloom Studio',
+      avatarInitials: 'LW',
+      verified: true,
+    },
+    publishedAtHoursAgo: 19,
+    publishedDate: 'Nov 01, 2026',
+    readingTimeMinutes: 5,
+    views: 9420,
+    commentsCount: 38,
+    upvotes: 215,
+    productUrl: 'https://github.com/scalestack-dev/pulsecache-telemetry',
+    productVersion: 'v2.4.0 Stable',
+  },
+  {
+    id: 105,
+    title: 'Why OFFSET Pagination Fails on Multi-Million Row Tables: Migrating to Cursor Seek Method',
+    slug: 'cursor-pagination-vs-offset-million-rows',
+    excerpt:
+      'Production benchmark on 20 million rows comparing `LIMIT 20 OFFSET 500000` against index-backed keyset cursor pagination in REST APIs.',
+    content: [
+      'In classic page-numbered SQL (`OFFSET 500000 LIMIT 20`), the database engine still reads, sorts, and discards half a million rows on disk or buffer pool before returning 20 records. Response latency degrades linearly (`O(N)`) as users paginate deeper.',
+      'Cursor-based seek pagination (`WHERE id < last_id ORDER BY id DESC LIMIT 20`) jumps directly to the B-Tree leaf boundary in constant `O(1)` time—maintaining 1-3ms query execution even at record 10,000,000.',
+    ],
+    codeSnippet: {
+      language: 'sql',
+      title: 'EXPLAIN ANALYZE Comparison',
+      code: `-- Deep Offset Scan (Degrades rapidly - 410ms):
+SELECT * FROM listings ORDER BY id DESC LIMIT 15 OFFSET 100000;
+
+-- Keyset Cursor Seek (Constant index lookup - 1.8ms):
+SELECT * FROM listings WHERE id < 899985 ORDER BY id DESC LIMIT 15;`,
+    },
+    contentType: 'article',
+    category: 'web-laravel',
+    categoryLabel: 'Laravel & Backend',
+    tags: ['Laravel', 'Performance', 'API'],
+    author: {
+      id: 1,
+      name: 'Amirhossein Alilu',
+      role: 'Principal Systems Architect',
+      company: 'ScaleStack Cloud',
+      avatarInitials: 'AA',
+      verified: true,
+    },
+    publishedAtHoursAgo: 28,
+    publishedDate: 'Oct 31, 2026',
+    readingTimeMinutes: 7,
+    views: 14200,
+    commentsCount: 44,
+    upvotes: 264,
+  },
+  {
+    id: 106,
+    title: 'Contract Sprint: Multi-Faceted Search & Directory Engine for B2B Industrial Marketplace',
+    slug: 'industrial-marketplace-search-engine-project',
+    excerpt:
+      'Looking for an experienced contractor or small squad to rebuild a 120k-SKU B2B catalog filter UI with URL-synced query parameters and Redis service caching.',
+    content: [
+      'Our industrial supply marketplace serves over 120,000 technical SKUs and needs a sub-50ms search and directory filtering layer built on React + TypeScript and Laravel REST APIs.',
+      'Core deliverables include a 300ms debounced search bar, shareable URL query synchronization, tag intersection filtering, and automated Observer-based cache invalidation.',
+    ],
+    contentType: 'classified',
+    category: 'business-freelance',
+    categoryLabel: 'Engineering Roles & Contracts',
+    tags: ['React', 'Laravel', 'API', 'Performance', 'Hiring'],
+    author: {
+      id: 5,
+      name: 'Daniel Kim',
+      role: 'Technical Product Director',
+      company: 'ForgeSupply Global',
+      avatarInitials: 'DK',
+      verified: true,
+    },
+    publishedAtHoursAgo: 36,
+    publishedDate: 'Oct 31, 2026',
+    readingTimeMinutes: 3,
+    views: 8760,
+    commentsCount: 19,
+    upvotes: 132,
+    projectBudget: '$12,000 USD (Fixed Sprint)',
+    collaborationType: '2-Month Contract (Remote)',
+  },
+  {
+    id: 107,
+    title: 'Zero-CLS Virtualized Feeds & Tabular Numerics in React 19 High-Density Interfaces',
+    slug: 'react-19-zero-cls-rtl-performance',
+    excerpt:
+      'Practical patterns for geometry-matched Skeleton loaders, `tabular-nums` alignment on live countdowns, and concurrent filter transitions.',
+    content: [
+      'Live telemetry dashboards and filterable feeds often suffer from subtle layout jitter when counters update every second or skeleton placeholders mismatch final card heights. Applying CSS `font-variant-numeric: tabular-nums` locks digit widths so TTL countdowns never nudge adjacent badges.',
+      'Pairing geometry-matched skeleton cards with non-blocking React state transitions keeps Cumulative Layout Shift (CLS) pinned at 0.00 across desktop and mobile viewports.',
+    ],
+    codeSnippet: {
+      language: 'tsx',
+      title: 'src/components/SearchInputWithDebounce.tsx',
+      code: `useEffect(() => {
+  setIsDebouncing(true);
+  const timer = setTimeout(() => {
+    setDebouncedQuery(rawInput);
+    setIsDebouncing(false);
+  }, 300);
+  return () => clearTimeout(timer);
+}, [rawInput]);`,
+    },
+    contentType: 'article',
+    category: 'frontend-ui',
+    categoryLabel: 'Frontend & React',
+    tags: ['React', 'Performance'],
+    author: {
+      id: 6,
+      name: 'Elena Rostova',
+      role: 'Senior Frontend Architect',
+      company: 'Vertex UI',
+      avatarInitials: 'ER',
+      verified: true,
+    },
+    publishedAtHoursAgo: 48,
+    publishedDate: 'Oct 30, 2026',
+    readingTimeMinutes: 6,
+    views: 11340,
+    commentsCount: 33,
+    upvotes: 229,
+  },
+  {
+    id: 108,
+    title: 'Hybrid BM25 + Vector Search for Technical Engineering Directories Using Redis Stack',
+    slug: 'hybrid-vector-search-persian-redis-stack',
+    excerpt:
+      'Combining exact keyword scoring with 768-dimensional semantic embeddings inside RediSearch to deliver sub-15ms conceptual query matching.',
+    content: [
+      'Pure SQL `LIKE` filters fail when engineers search for synonyms such as "cache stampede" vs "dogpiling" or abbreviated stack acronyms.',
+      'By co-locating RediSearch full-text indexes alongside HNSW vector embeddings, we score lexical precision and semantic similarity in a single low-latency pipeline.',
+    ],
+    contentType: 'article',
+    category: 'ai-ml',
+    categoryLabel: 'AI & Data Systems',
+    tags: ['Redis', 'Performance', 'API'],
+    author: {
+      id: 7,
+      name: 'Dr. Priya Nair',
+      role: 'Principal Information Retrieval Scientist',
+      company: 'NeuralScale Research',
+      avatarInitials: 'PN',
+      verified: true,
+    },
+    publishedAtHoursAgo: 72,
+    publishedDate: 'Oct 29, 2026',
+    readingTimeMinutes: 10,
+    views: 10890,
+    commentsCount: 41,
+    upvotes: 251,
+  },
+  {
+    id: 109,
+    title: 'RateGuard API Gateway — Distributed Lua Token-Bucket Limiter on Redis Cluster',
+    slug: 'rateguard-api-gateway-redis-product',
+    excerpt:
+      'Protect public directory endpoints against aggressive scraping and burst DDoS traffic using atomic Redis Lua rate limiters with zero SQL contention.',
+    content: [
+      'RateGuard enforces per-IP and per-token sliding windows atomically inside Redis Lua scripts, blocking abusive scrapers at the edge before requests ever touch your relational database or PHP workers.',
+    ],
+    contentType: 'product',
+    category: 'security-devops',
+    categoryLabel: 'Security & DevOps',
+    tags: ['Redis', 'API', 'Performance'],
+    author: {
+      id: 8,
+      name: 'David Chen',
+      role: 'Staff SRE & Cloud Security Engineer',
+      company: 'EdgeShield Systems',
+      avatarInitials: 'DC',
+      verified: true,
+    },
+    publishedAtHoursAgo: 96,
+    publishedDate: 'Oct 28, 2026',
+    readingTimeMinutes: 5,
+    views: 7650,
+    commentsCount: 22,
+    upvotes: 174,
+    productUrl: 'https://github.com/scalestack-dev/rateguard-redis',
+    productVersion: 'v1.9.2 Enterprise',
+  },
+  {
+    id: 110,
+    title: 'Principal SRE / DevOps Consultant Needed for Multi-Region Redis Sentinel Cluster',
+    slug: 'devops-sre-redis-sentinel-cluster-classified',
+    excerpt:
+      'Seeking an experienced infrastructure specialist to architect automated Redis Sentinel failover, Prometheus exporters, and eviction policy tuning for 15k RPS peaks.',
+    content: [
+      'A high-volume classifieds network handling 15,000 requests/second during peak windows is migrating from standalone cache nodes to a hardened Master-Replica topology with Sentinel quorum and `allkeys-lru` tuning.',
+    ],
+    contentType: 'classified',
+    category: 'security-devops',
+    categoryLabel: 'Security & DevOps',
+    tags: ['Redis', 'Performance', 'Hiring'],
+    author: {
+      id: 9,
+      name: 'Hannah Brooks',
+      role: 'Head of Cloud Infrastructure',
+      company: 'MeshGrid Commerce',
+      avatarInitials: 'HB',
+      verified: true,
+    },
+    publishedAtHoursAgo: 120,
+    publishedDate: 'Oct 27, 2026',
+    readingTimeMinutes: 3,
+    views: 6890,
+    commentsCount: 15,
+    upvotes: 118,
+    projectBudget: '$140 – $180 USD / hr',
+    collaborationType: 'Advisory / Part-Time Remote',
+  },
+  {
+    id: 111,
+    title: 'URL-First State Architecture in React: Replacing Bloated Client Stores for Search Pages',
+    slug: 'url-first-state-management-react-search',
+    excerpt:
+      'Using normalized URL query parameters as the single source of truth for faceted filtering, deterministic cache keys, and shareable deep links.',
+    content: [
+      'When complex filter combinations live purely in ephemeral client state, browser reloads or shared links discard the user context completely.',
+      'By compiling filter state straight into normalized REST query strings and matching backend cache keys, URLs become durable, SEO-friendly, and cache-warmed across teams.',
+    ],
+    contentType: 'article',
+    category: 'frontend-ui',
+    categoryLabel: 'Frontend & React',
+    tags: ['React', 'API', 'Performance'],
+    author: {
+      id: 6,
+      name: 'Elena Rostova',
+      role: 'Senior Frontend Architect',
+      company: 'Vertex UI',
+      avatarInitials: 'ER',
+      verified: true,
+    },
+    publishedAtHoursAgo: 150,
+    publishedDate: 'Oct 26, 2026',
+    readingTimeMinutes: 7,
+    views: 13120,
+    commentsCount: 47,
+    upvotes: 276,
+  },
+  {
+    id: 112,
+    title: 'Senior React + TypeScript Frontend Engineer (Core Web Vitals & Design Systems)',
+    slug: 'frontend-engineer-core-web-vitals-hiring',
+    excerpt:
+      'Join our web performance group focused on sub-50ms INP responsiveness, smart bundle splitting, and accessible high-density developer interfaces.',
+    content: [
+      'We are hiring a frontend craftsperson obsessed with interaction latency, clean TypeScript contracts, and resilient component architectures across mobile and wide-screen viewports.',
+    ],
+    contentType: 'classified',
+    category: 'frontend-ui',
+    categoryLabel: 'Frontend & React',
+    tags: ['React', 'Performance', 'Hiring'],
+    author: {
+      id: 2,
+      name: 'Sarah Mitchell',
+      role: 'VP of Engineering',
+      company: 'Avenar FinTech Group',
+      avatarInitials: 'SM',
+      verified: true,
+    },
+    publishedAtHoursAgo: 210,
+    publishedDate: 'Oct 23, 2026',
+    readingTimeMinutes: 4,
+    views: 9540,
+    commentsCount: 27,
+    upvotes: 163,
+    projectBudget: '$130k – $160k / yr',
+    collaborationType: 'Full-Time (US / EU Overlap Remote)',
+  },
+  {
+    id: 113,
+    title: 'LaraFast High-Traffic Directory Starter Kit — Octane, Redis & Cursor Ready',
+    slug: 'larafast-directory-starter-kit-product',
+    excerpt:
+      'Production-hardened SaaS directory boilerplate featuring query pipelines, deterministic cache invalidation, automated N+1 tests, and Tailwind v4 components.',
+    content: [
+      'LaraFast distills hard-won scaling patterns into a clean modular codebase—combining strict PHP 8.4 typing, Eloquent API Resources, cursor pagination, and OWASP security headers right out of the box.',
+    ],
+    contentType: 'product',
+    category: 'web-laravel',
+    categoryLabel: 'Laravel & Backend',
+    tags: ['Laravel', 'React', 'Redis', 'Performance'],
+    author: {
+      id: 1,
+      name: 'Amirhossein Alilu',
+      role: 'Principal Systems Architect',
+      company: 'ScaleStack Cloud',
+      avatarInitials: 'AA',
+      verified: true,
+    },
+    publishedAtHoursAgo: 310,
+    publishedDate: 'Oct 19, 2026',
+    readingTimeMinutes: 6,
+    views: 16300,
+    commentsCount: 59,
+    upvotes: 318,
+    productUrl: 'https://github.com/scalestack-dev/larafast-directory-kit',
+    productVersion: 'v3.1.0 LTS',
+  },
+  {
+    id: 114,
+    title: 'Preventing Cache Stampede & Dogpiling During Traffic Spikes with Redis Atomic Locks',
+    slug: 'preventing-cache-stampede-redis-locks-laravel',
+    excerpt:
+      'What happens when your homepage cache key expires while 10,000 concurrent users hit `/api/v1/posts`? Implementing `Cache::flexible()` and distributed Redis mutex locks.',
+    content: [
+      'Cache stampedes occur when a hot key expires and hundreds of parallel workers simultaneously trigger identical heavyweight SQL queries on a cache miss.',
+      'Using Laravel `Cache::flexible()` stale-while-revalidate windows and atomic Redis locks (`Cache::lock`), only a single background worker refreshes the key while concurrent callers receive instant cached payloads.',
+    ],
+    contentType: 'article',
+    category: 'security-devops',
+    categoryLabel: 'Security & DevOps',
+    tags: ['Laravel', 'Redis', 'Performance'],
+    author: {
+      id: 8,
+      name: 'David Chen',
+      role: 'Staff SRE & Cloud Security Engineer',
+      company: 'EdgeShield Systems',
+      avatarInitials: 'DC',
+      verified: true,
+    },
+    publishedAtHoursAgo: 400,
+    publishedDate: 'Oct 15, 2026',
+    readingTimeMinutes: 8,
+    views: 11980,
+    commentsCount: 36,
+    upvotes: 244,
+  },
+  {
+    id: 115,
+    title: 'IndexAdvisor AI — Automated EXPLAIN ANALYZE Analyzer & Composite Index Generator',
+    slug: 'index-advisor-ai-postgresql-product',
+    excerpt:
+      'AI-assisted PostgreSQL & MySQL slow-query analyzer that inspects query plans and scaffolds optimal composite covering indexes for Laravel migrations.',
+    content: [
+      'IndexAdvisor AI parses production slow query logs, evaluates column selectivity across `WHERE` and `ORDER BY` clauses, and generates ready-to-review covering index migrations.',
+    ],
+    contentType: 'product',
+    category: 'ai-ml',
+    categoryLabel: 'AI & Data Systems',
+    tags: ['Performance', 'API', 'Laravel'],
+    author: {
+      id: 7,
+      name: 'Dr. Priya Nair',
+      role: 'Principal Information Retrieval Scientist',
+      company: 'NeuralScale Research',
+      avatarInitials: 'PN',
+      verified: true,
+    },
+    publishedAtHoursAgo: 520,
+    publishedDate: 'Oct 10, 2026',
+    readingTimeMinutes: 5,
+    views: 8910,
+    commentsCount: 25,
+    upvotes: 189,
+    productUrl: 'https://github.com/scalestack-dev/index-advisor-ai',
+    productVersion: 'v1.4.0',
+  },
+  {
+    id: 116,
+    title: 'Backend Performance Architect Needed — Grocery Delivery Catalog API Optimization',
+    slug: 'backend-architect-supermarket-api-optimization',
+    excerpt:
+      '4-week focused sprint to audit Redis catalog caching, reduce search endpoint latency under p99 < 25ms, and remove residual lazy-loading hotspots.',
+    content: [
+      'We are engaging a seasoned Laravel backend architect for a focused 4-week optimization sprint to harden catalog caching and stabilize peak checkout API latency.',
+    ],
+    contentType: 'classified',
+    category: 'business-freelance',
+    categoryLabel: 'Engineering Roles & Contracts',
+    tags: ['Laravel', 'Redis', 'API', 'Performance', 'Hiring'],
+    author: {
+      id: 5,
+      name: 'Daniel Kim',
+      role: 'Technical Product Director',
+      company: 'ForgeSupply Global',
+      avatarInitials: 'DK',
+      verified: true,
+    },
+    publishedAtHoursAgo: 12,
+    publishedDate: 'Nov 02, 2026',
+    readingTimeMinutes: 3,
+    views: 10240,
+    commentsCount: 31,
+    upvotes: 176,
+    projectBudget: '$9,500 USD (4-Week Sprint)',
+    collaborationType: 'Fixed Contract / Remote',
+  },
+];

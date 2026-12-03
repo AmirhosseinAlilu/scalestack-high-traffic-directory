@@ -1,0 +1,5 @@
+{
+  "name": "ScaleStack | High-Traffic Engineering Directory & Telemetry Platform",
+  "description": "Full-stack high-traffic engineering blog, remote job board, and developer tools directory powered by Laravel, Redis cache orchestration, and a live SQL N+1 Telemetry HUD.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,40 @@
+# Dependencies & build artifacts
+node_modules/
+build/
+dist/
+coverage/
+bun.lock
+/high-traffic-directory-backend/vendor/
+/high-traffic-directory-backend/node_modules/
+/high-traffic-directory-backend/public/build/
+/high-traffic-directory-backend/public/hot
+/high-traffic-directory-backend/public/storage
+/high-traffic-directory-backend/public/fonts-manifest.dev.json
+
+# Environment files (keep .example templates tracked)
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Local databases, logs & runtime caches
+*.log
+/high-traffic-directory-backend/database/database.sqlite
+/high-traffic-directory-backend/storage/*.key
+/high-traffic-directory-backend/storage/logs/*.log
+/high-traffic-directory-backend/storage/app/private/backups/
+/high-traffic-directory-backend/storage/pail
+.phpunit.result.cache
+/high-traffic-directory-backend/.phpunit.cache/
+
+# Internal AI/planning workspaces & OS metadata
+.aistudio/
+/high-traffic-directory-backend/.superpowers/
+/high-traffic-directory-backend/docs/superpowers/
+/.codex/
+/.cursor/
+/.idea/
+/.vscode/
+/.zed/
+.DS_Store
+Thumbs.db

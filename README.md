@@ -1,15 +1,33 @@
 # ScaleStack — High-Traffic Engineering Directory, Content Hub & Live Performance Telemetry
 
+[![Full-Stack CI](https://github.com/AmirhosseinAlilu/scalestack-high-traffic-directory/actions/workflows/ci.yml/badge.svg)](https://github.com/AmirhosseinAlilu/scalestack-high-traffic-directory/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=000)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
-[![Laravel](https://img.shields.io/badge/Laravel-12%20REST%20API-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![Laravel](https://img.shields.io/badge/Laravel-13%20REST%20API-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![Docker Ready](https://img.shields.io/badge/Docker-Nginx%20%2B%20MySQL%20%2B%20Redis-2496ED?style=flat-square&logo=docker&logoColor=white)](high-traffic-directory-backend/docker-compose.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
 A full-stack portfolio monorepo demonstrating **high-traffic web architecture**, **multi-faceted search & cursor pagination**, **deterministic Redis cache orchestration**, **Eloquent ORM N+1 detection**, and **OWASP-aligned API security hardening**.
 
-Built with a **React 19 + TypeScript + Tailwind v4** frontend (`./src`) backed by a strict-typed **PHP 8.4 + Laravel 12** REST API (`./high-traffic-directory-backend`)—with automatic offline simulation fallback so the frontend remains interactive standalone or connected to the live backend.
+Built with a **React 19 + TypeScript + Tailwind v4** frontend (`./src`) backed by a strict-typed **PHP 8.4 + Laravel 13** REST API (`./high-traffic-directory-backend`)—with automatic offline simulation fallback so the frontend remains interactive standalone or connected to the live backend.
+
+---
+
+## Business Value
+
+- **Scale Feeds Without Database Meltdowns:** Cursor-based seek pagination (`O(1)`) and observer-driven Redis cache invalidation keep directory and feed response times predictable as datasets grow.
+- **Prevent Hidden N+1 Bottlenecks:** Built-in telemetry compares eager vs lazy queries in real time so performance regressions are caught before production.
+- **Production Security & Safe Uploads:** Magic-byte file validation, HTML sanitization, RBAC policies, and least-privilege Docker MySQL setup harden user-generated content.
+
+---
+
+## Screenshots
+
+| Live Cache & SQL Telemetry HUD | High-Traffic Directory & Filters |
+| :---: | :---: |
+| ![Directory & Telemetry HUD](docs/screenshots/directory-hud.png) | ![Multi-Faceted Feed & Cursor Pagination](docs/screenshots/directory-feed.png) |
 
 ---
 
@@ -48,7 +66,7 @@ scalestack-high-traffic-directory/
 │   ├── types/                         # Shared TypeScript interfaces
 │   └── utils/                         # Filter/pagination/telemetry engine & unit tests
 ├── public/                            # Static brand assets (favicon.svg)
-├── high-traffic-directory-backend/    # Strict PHP 8.4 + Laravel 12 REST API
+├── high-traffic-directory-backend/    # Strict PHP 8.4 + Laravel 13 REST API
 │   ├── app/
 │   │   ├── Console/Commands/          # Automated DB backup & restore commands
 │   │   ├── Enums/                     # Backed PHP 8.4 filter, status & type enums

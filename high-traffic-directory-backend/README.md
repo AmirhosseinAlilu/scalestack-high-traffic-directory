@@ -2,7 +2,7 @@
 ### Production-Grade High-Traffic Engineering Blog, Resource Directory & Live Telemetry API
 
 [![PHP Version](https://img.shields.io/badge/PHP-8.4.27-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
-[![Laravel Framework](https://img.shields.io/badge/Laravel-12-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![Laravel Framework](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![Docker Ready](https://img.shields.io/badge/Docker-Ready%20(Compose)-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
 [![Auth & RBAC](https://img.shields.io/badge/Auth-Sanctum%20RBAC-indigo?style=flat-square&logo=auth0&logoColor=white)](https://laravel.com/docs/sanctum)
 [![Architecture](https://img.shields.io/badge/Architecture-Filter%20Pipeline%20%26%20Service%20Layer-blue?style=flat-square)](https://github.com/AmirhosseinAlilu/scalestack-high-traffic-directory)
@@ -20,7 +20,7 @@ Every source file uses strict PHP 8.4 typing (`declare(strict_types=1);`), backe
 
 ## Architecture & Core Patterns
 
-- **Runtime:** PHP 8.4+ with Laravel 12 API-first structure.
+- **Runtime:** PHP 8.4+ with Laravel 13 API-first structure.
 - **Query Filter Pipeline Pattern:** `app/Filters/PostFilter.php` handles keyword search, type filtering, category hierarchy filtering, tag intersection, date windows, and sorting cleanly.
 - **Dedicated Service Layer:**
   - `app/Services/CacheRegistryService.php`: Tracks deterministic feed cache keys for atomic invalidation without wildcard `KEYS` scans.
